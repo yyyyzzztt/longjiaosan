@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>龙角散 · 传承润养 | 高端草本护喉</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #0a0908;
+            font-family: 'Inter', 'Noto Serif SC', serif;
+            color: #e2dbd0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #141210; }
+        ::-webkit-scrollbar-thumb { background: #8b7355; border-radius: 10px; }
+        .ambient-light {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+            background: radial-gradient(circle at 25% 15%, rgba(170,130,60,0.06) 0%, transparent 50%),
+                        radial-gradient(circle at 75% 80%, rgba(140,100,40,0.05) 0%, transparent 55%),
+                        radial-gradient(circle at 50% 50%, rgba(200,160,80,0.03) 0%, transparent 70%);
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 2; }
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.8rem 0; border-bottom: 1px solid rgba(180,140,100,0.18);
+            backdrop-filter: blur(12px); background: rgba(10,9,8,0.75);
+            position: sticky; top: 0; z-index: 20;
+        }
+        .logo {
+            font-family: 'Noto Serif SC', serif; font-size: 2rem;
+            font-weight: 700; letter-spacing: 6px; color: #cfb991;
+            display: flex; align-items: center; gap: 0.6rem; text-decoration: none;
+        }
+        .logo i { font-size: 1.8rem; color: #b3925c; transition: transform 0.5s ease; }
+        .logo:hover i { transform: rotate(20deg) scale(1.1); }
+        .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+        .nav-links a {
+            color: #b8aa94; text-decoration: none; font-weight: 400;
+            font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase;
+            position: relative; padding-bottom: 5px; transition: color 0.35s;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0%; height: 1px;
+            background: #d4b68a; transition: width 0.4s ease;
+        }
+        .nav-links a:hover { color: #e5d5b8; }
+        .nav-links a:hover::after { width: 100%; }
+        .cart-icon { font-size: 1.3rem; color: #cfb991; }
+        .cart-icon:hover { opacity: 0.65; }
+        .hero {
+            display: flex; flex-wrap: wrap; align-items: center;
+            justify-content: space-between; min-height: 80vh; padding: 2rem 0 4rem;
+        }
+        .hero-text { flex: 1 1 500px; padding-right: 1rem; }
+        .hero-badge {
+            display: inline-block; border: 1px solid #b3925c; padding: 0.4rem 1.2rem;
+            font-size: 0.75rem; letter-spacing: 3px; color: #cfb991;
+            margin-bottom: 2rem; text-transform: uppercase;
+        }
+        .hero-text h1 {
+            font-family: 'Noto Serif SC', serif; font-size: 4.5rem; font-weight: 700;
+            line-height: 1.15; color: #f2e7d5; letter-spacing: 1px; margin-bottom: 1.5rem;
+        }
+        .hero-text .highlight { color: #d4b68a; font-style: italic; }
+        .hero-text .subtitle {
+            font-size: 1.1rem; color: #a89880; max-width: 460px;
+            margin-bottom: 2.5rem; font-weight: 300; letter-spacing: 0.8px; line-height: 1.8;
+        }
+        .btn-group { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+        .btn {
+            padding: 0.9rem 2.4rem; border: 1px solid #b3925c; background: transparent;
+            color: #cfb991; font-family: 'Inter', sans-serif; font-weight: 500;
+            font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase;
+            cursor: pointer; transition: all 0.4s ease; text-decoration: none;
+            display: inline-block; text-align: center;
+        }
+        .btn-primary { background: #b3925c; color: #0a0908; border-color: #b3925c; font-weight: 600; }
+        .btn-primary:hover { background: #cfb991; border-color: #cfb991; }
+        .btn-outline:hover { border-color: #d4b68a; color: #f2e7d5; }
+        .hero-visual { flex: 1 1 350px; display: flex; justify-content: center; align-items: center; }
+        .ornament-circle {
+            width: 280px; height: 280px; border-radius: 50%;
+            border: 1.5px solid rgba(180,140,100,0.35); display: flex;
+            align-items: center; justify-content: center; position: relative;
+            animation: gentleFloat 7s ease-in-out infinite;
+            background: radial-gradient(circle at center, rgba(160,120,60,0.08) 0%, transparent 70%);
+        }
+        .ornament-circle i { font-size: 8rem; color: #cfb991; }
+        @keyframes gentleFloat {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+        .stats-strip {
+            display: flex; flex-wrap: wrap; justify-content: space-around;
+            align-items: center; padding: 2.5rem 0; margin: 2rem 0 4rem;
+            border-top: 1px solid rgba(180,140,100,0.15);
+            border-bottom: 1px solid rgba(180,140,100,0.15); text-align: center;
+        }
+        .stat-item h3 {
+            font-family: 'Cormorant Garamond', serif; font-size: 2.6rem;
+            font-weight: 600; color: #cfb991; letter-spacing: 2px;
+        }
+        .stat-item p { font-size: 0.8rem; letter-spacing: 2px; color: #8b7b65; text-transform: uppercase; margin-top: 0.3rem; }
+        .section-header { text-align: center; margin: 5rem 0 3rem; }
+        .section-label { font-size: 0.75rem; letter-spacing: 4px; color: #b3925c; text-transform: uppercase; margin-bottom: 0.8rem; }
+        .section-header h2 {
+            font-family: 'Noto Serif SC', serif; font-size: 2.6rem;
+            font-weight: 600; color: #dfcfb2; letter-spacing: 2px;
+        }
+        .divider { width: 60px; height: 2px; background: #b3925c; margin: 1.2rem auto 0; }
+        .ingredients-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.8rem; margin-bottom: 4rem;
+        }
+        .ingredient-card {
+            background: rgba(18,16,13,0.7); backdrop-filter: blur(8px);
+            border: 1px solid rgba(180,140,100,0.15); padding: 2.2rem 1.5rem;
+            text-align: center; border-radius: 4px; transition: all 0.4s ease;
+        }
+        .ingredient-card:hover { border-color: #b3925c; transform: translateY(-5px); }
+        .ingredient-icon { font-size: 2.6rem; color: #b3925c; margin-bottom: 1.2rem; }
+        .ingredient-card h4 {
+            font-family: 'Noto Serif SC', serif; font-size: 1.3rem;
+            font-weight: 500; color: #e0cfb0; margin-bottom: 0.6rem;
+        }
+        .latin {
+            font-family: 'Cormorant Garamond', serif; font-style: italic;
+            font-size: 0.85rem; color: #8b7355; margin-bottom: 0.6rem;
+        }
+        .ingredient-card p { font-size: 0.88rem; color: #9b8b76; font-weight: 300; line-height: 1.7; }
+        .products-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.8rem; margin-bottom: 5rem;
+        }
+        .product-card {
+            background: rgba(16,14,11,0.75); backdrop-filter: blur(10px);
+            border: 1px solid rgba(180,140,100,0.16); padding: 2.2rem 1.5rem;
+            text-align: center; border-radius: 2px; transition: all 0.4s ease;
+            display: flex; flex-direction: column; position: relative; overflow: hidden;
+        }
+        .product-card:hover { border-color: #b3925c; transform: translateY(-8px); }
+        .product-icon { font-size: 3.2rem; color: #cfb991; margin-bottom: 1.2rem; }
+        .product-card h4 {
+            font-family: 'Noto Serif SC', serif; font-size: 1.4rem;
+            font-weight: 500; color: #e8d9bc; margin-bottom: 0.4rem;
+        }
+        .tagline { font-size: 0.82rem; color: #8b7b65; margin-bottom: 1rem; letter-spacing: 1px; }
+        .price {
+            font-size: 1.6rem; font-weight: 600; color: #b3925c;
+            margin: 0.6rem 0 1.5rem; font-family: 'Cormorant Garamond', serif;
+        }
+        .product-card .btn { margin-top: auto; padding: 0.6rem 1.8rem; font-size: 0.78rem; }
+        .timeline { position: relative; margin: 4rem 0 5rem; padding-left: 2rem; }
+        .timeline::before {
+            content: ''; position: absolute; left: 0; top: 0; width: 1px;
+            height: 100%; background: rgba(180,140,100,0.3);
+        }
+        .timeline-item { position: relative; margin-bottom: 2.5rem; padding-left: 2.5rem; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -5px; top: 8px;
+            width: 10px; height: 10px; background: #b3925c;
+            border-radius: 50%; box-shadow: 0 0 12px rgba(180,140,100,0.5);
+        }
+        .timeline-year {
+            font-family: 'Cormorant Garamond', serif; font-size: 1.4rem;
+            font-weight: 600; color: #cfb991; letter-spacing: 2px;
+        }
+        .timeline-item h4 {
+            font-family: 'Noto Serif SC', serif; font-size: 1.1rem;
+            font-weight: 500; color: #dfcfb2; margin: 0.3rem 0;
+        }
+        .timeline-item p { color: #9b8b76; font-weight: 300; font-size: 0.88rem; max-width: 500px; }
+        .testimonial-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem; margin-bottom: 5rem;
+        }
+        .testimonial {
+            background: rgba(18,16,13,0.6); border-left: 3px solid #b3925c;
+            padding: 1.8rem 1.8rem 1.8rem 2.2rem; font-style: italic; border-radius: 0 4px 4px 0;
+        }
+        .testimonial p { font-size: 0.95rem; color: #c4b396; line-height: 1.8; margin-bottom: 1rem; }
+        .author { font-style: normal; font-weight: 500; color: #cfb991; letter-spacing: 1px; font-size: 0.85rem; }
+        footer {
+            border-top: 1px solid rgba(180,140,100,0.2); padding: 2.5rem 0;
+            text-align: center; color: #7b6e5d; font-size: 0.85rem; letter-spacing: 1.5px; margin-top: 3rem;
+        }
+        .footer-grid {
+            display: flex; flex-wrap: wrap; justify-content: space-between;
+            align-items: flex-start; gap: 2rem; margin-bottom: 2rem; text-align: left;
+        }
+        .footer-col h5 { color: #cfb991; font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 1rem; }
+        .footer-col a {
+            display: block; color: #7b6e5d; text-decoration: none;
+            margin: 0.4rem 0; font-size: 0.8rem; transition: color 0.3s;
+        }
+        .footer-col a:hover { color: #cfb991; }
+        .social-links a { color: #b3925c; margin: 0 0.8rem; font-size: 1.2rem; }
+        .social-links a:hover { color: #d4b68a; }
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 3rem; }
+            .nav-links { gap: 1rem; }
+            .ornament-circle { width: 200px; height: 200px; }
+            .ornament-circle i { font-size: 5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-light"></div>
+    <div class="container">
+        <nav>
+            <a href="#" class="logo"><i class="fas fa-dragon"></i>龙角散</a>
+            <div class="nav-links">
+                <a href="#">首页</a>
+                <a href="#">哲学</a>
+                <a href="#">系列</a>
+                <a href="#">传承</a>
+                <a href="#">品鉴</a>
+                <a href="#" class="cart-icon"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </nav>
+        <section class="hero">
+            <div class="hero-text">
+                <span class="hero-badge">始于文政年间</span>
+                <h1>喉间<span class="highlight">龙息</span><br>百年一瞬</h1>
+                <p class="subtitle">从江户时代的汉方药铺，到当代护喉典范。龙角散以龙之名，承载东方草本智慧，为每一缕气息注入温润力量。</p>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary">探索全系列</a>
+                    <a href="#" class="btn btn-outline">品牌故事 <i class="fas fa-arrow-right" style="margin-left:8px;"></i></a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="ornament-circle"><i class="fas fa-dragon"></i></div>
+            </div>
+        </section>
+        <div class="stats-strip">
+            <div class="stat-item"><h3>200+</h3><p>年传承历史</p></div>
+            <div class="stat-item"><h3>12</h3><p>道严选工序</p></div>
+            <div class="stat-item"><h3>6</h3><p>大核心草本</p></div>
+            <div class="stat-item"><h3>40+</h3><p>国家与地区</p></div>
+        </div>
+        <div class="section-header">
+            <div class="section-label">汉方精粹</div>
+            <h2>六味归元</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="ingredients-grid">
+            <div class="ingredient-card">
+                <div class="ingredient-icon"><i class="fas fa-seedling"></i></div>
+                <h4>桔梗</h4>
+                <div class="latin">Platycodon grandiflorus</div>
+                <p>宣肺利咽，为喉部带来深层洁净，千百年来汉方止咳第一要药。</p>
+            </div>
+            <div class="ingredient-card">
+                <div class="ingredient-icon"><i class="fas fa-leaf"></i></div>
+                <h4>甘草</h4>
+                <div class="latin">Glycyrrhiza uralensis</div>
+                <p>调和诸药，天然甘润，缓急止痛，赋予龙角散独特回甘。</p>
+            </div>
+            <div class="ingredient-card">
+                <div class="ingredient-icon"><i class="fas fa-feather"></i></div>
+                <h4>杏仁</h4>
+                <div class="latin">Prunus armeniaca</div>
+                <p>润燥滑肠，降气止咳，细微粉末包裹每一寸咽喉黏膜。</p>
+            </div>
+            <div class="ingredient-card">
+                <div class="ingredient-icon"><i class="fas fa-mountain"></i></div>
+                <h4>龙骨</h4>
+                <div class="latin">Os Draconis</div>
+                <p>镇惊安神，收敛固涩，古法煅制后入药，凝聚大地精华。</p>
+            </div>
+            <div class="ingredient-card">
+                <div class="ingredient-icon"><i class="fas fa-water"></i></div>
+                <h4>儿茶</h4>
+                <div class="latin">Acacia catechu</div>
+                <p>清热生津，收湿敛疮，为咽喉筑起天然保护屏障。</p>
+            </div>
+            <div class="ingredient-card">
+                <div class="ingredient-icon"><i class="fas fa-wind"></i></div>
+                <h4>薄荷</h4>
+                <div class="latin">Mentha haplocalyx</div>
+                <p>疏风散热，清利头目，一缕清凉唤醒沉睡的嗓音。</p>
+            </div>
+        </div>
+        <div class="section-header">
+            <div class="section-label">匠造系列</div>
+            <h2>经典传承</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-icon"><i class="fas fa-flask"></i></div>
+                <h4>原味龙角散</h4>
+                <p class="tagline">经典汉方 · 醇厚回甘</p>
+                <p style="color:#9b8b76;font-size:0.82rem;margin-bottom:0.4rem;">20g / 罐</p>
+                <div class="price">198</div>
+                <a href="#" class="btn btn-outline">详细了解</a>
+            </div>
+            <div class="product-card">
+                <div class="product-icon"><i class="fas fa-snowflake"></i></div>
+                <h4>薄荷清凉</h4>
+                <p class="tagline">沁凉舒爽 · 瞬间清新</p>
+                <p style="color:#9b8b76;font-size:0.82rem;margin-bottom:0.4rem;">20g / 罐</p>
+                <div class="price">218</div>
+                <a href="#" class="btn btn-outline">详细了解</a>
+            </div>
+            <div class="product-card">
+                <div class="product-icon"><i class="fas fa-apple-alt"></i></div>
+                <h4>蜜桃润喉</h4>
+                <p class="tagline">果味汉方 · 温和滋养</p>
+                <p style="color:#9b8b76;font-size:0.82rem;margin-bottom:0.4rem;">20g / 罐</p>
+                <div class="price">228</div>
+                <a href="#" class="btn btn-outline">详细了解</a>
+            </div>
+            <div class="product-card">
+                <div class="product-icon"><i class="fas fa-moon"></i></div>
+                <h4>晚安舒润</h4>
+                <p class="tagline">洋甘菊韵 · 夜用养护</p>
+                <p style="color:#9b8b76;font-size:0.82rem;margin-bottom:0.4rem;">20g / 罐</p>
+                <div class="price">258</div>
+                <a href="#" class="btn btn-outline">详细了解</a>
+            </div>
+        </div>
+        <div class="section-header">
+            <div class="section-label">岁月沉香</div>
+            <h2>龙脉相承</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-year">1823</div>
+                <h4>文政六年 · 创立</h4>
+                <p>初代在江户日本桥创立汉方药铺，以龙骨配伍桔梗、甘草，创制出最早的龙角散配方。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1893</div>
+                <h4>明治二十六年 · 改良</h4>
+                <p>第三代传人引入微粉研磨技术，使散剂细腻度提升十倍，入口即化成为标志性体验。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1952</div>
+                <h4>昭和二十七年 · 推广</h4>
+                <p>正式成立株式会社，龙角散从地方名方走向全日本，成为家庭常备护喉药。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2003</div>
+                <h4>平成十五年 · 海外</h4>
+                <p>首次进入亚洲市场，以东方润喉智慧获得广泛认可，足迹遍及四十余国。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2025</div>
+                <h4>令和七年 · 新章</h4>
+                <p>融合现代科技与古法，推出晚安舒润、蜜桃润喉等新系列，续写龙之传奇。</p>
+            </div>
+        </div>
+        <div class="section-header">
+            <div class="section-label">知音之言</div>
+            <h2>喉间回响</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial">
+                <p>"作为一名歌剧演员，我的嗓音就是生命。龙角散的温润感无可替代，它让我的喉咙在每场演出后都能得到真正的休息。"</p>
+                <div class="author">陈女士，女高音歌唱家</div>
+            </div>
+            <div class="testimonial">
+                <p>"常年讲课，慢性咽炎困扰多年。朋友推荐龙角散后，那种细腻的粉末覆盖感太舒服了，现在已经离不开。"</p>
+                <div class="author">王教授，大学讲师</div>
+            </div>
+            <div class="testimonial">
+                <p>"最初是被包装的东方美学吸引，使用后被惊艳到。薄荷款在夏日午后简直是救赎，清凉却不刺激。"</p>
+                <div class="author">林小姐，设计师</div>
+            </div>
+        </div>
+        <footer>
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h5>龙角散</h5>
+                    <a href="#">品牌故事</a>
+                    <a href="#">汉方哲学</a>
+                    <a href="#">新闻动态</a>
+                </div>
+                <div class="footer-col">
+                    <h5>产品</h5>
+                    <a href="#">经典系列</a>
+                    <a href="#">季节限定</a>
+                    <a href="#">礼盒套装</a>
+                </div>
+                <div class="footer-col">
+                    <h5>服务</h5>
+                    <a href="#">联系我们</a>
+                    <a href="#">常见问题</a>
+                    <a href="#">授权渠道</a>
+                </div>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-weixin"></i></a>
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p style="margin-top:1.5rem;">2025 龙角散本铺 · 东方润养，匠心呈现</p>
+            <p style="margin-top:0.3rem;font-size:0.7rem;color:#5a5042;">本网站为概念展示，产品信息仅供体验。</p>
+        </footer>
+    </div>
+</body>
+</html>
